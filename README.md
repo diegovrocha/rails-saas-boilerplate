@@ -6,10 +6,26 @@ Este repositório **não é um SaaS pronto** — é a fundação comum sobre a q
 
 ## Como usar
 
-### Caminho rápido (recomendado)
+### Caminho curl (mais rápido)
+
+Sem clonar manualmente — um único comando instala e renomeia tudo:
 
 ```bash
-git clone git@github.com:<seu-user>/rails-saas-boilerplate.git temp
+curl -fsSL https://raw.githubusercontent.com/diegovrocha/rails-saas-boilerplate/main/install.sh | bash
+```
+
+O script vai pedir o nome em PascalCase. Para passar direto (ideal para scripts/CI):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/diegovrocha/rails-saas-boilerplate/main/install.sh | bash -s -- MeuNovoSaas
+```
+
+Requisitos: `git`, `ruby >= 3.2`, `bundler`.
+
+### Caminho git clone (recomendado para quem quer inspecionar antes)
+
+```bash
+git clone git@github.com:diegovrocha/rails-saas-boilerplate.git temp
 cd temp
 bin/spawn-saas MeuNovoSaas      # ⬅ um único comando faz todo o bootstrap
 cd ../meu-novo-saas              # script imprime essa linha pra você no final

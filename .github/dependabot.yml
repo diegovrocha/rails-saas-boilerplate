@@ -1,12 +1,22 @@
+# Só correções de segurança.
+#
+# open-pull-requests-limit: 0 desliga as atualizações de versão (um PR por
+# dependência a cada versão nova). As correções de segurança continuam: o
+# GitHub abre o PR quando sai um alerta para uma dependência nossa, com um
+# limite próprio, que esta opção não afeta. Os alertas ficam em Security >
+# Dependabot, e as correções automáticas são ligadas em Settings > Code
+# security.
+#
+# Para atualizar uma gem fora de alerta: bundle update <gem> num PR normal.
 version: 2
 updates:
 - package-ecosystem: bundler
   directory: "/"
   schedule:
     interval: weekly
-  open-pull-requests-limit: 10
+  open-pull-requests-limit: 0
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
     interval: weekly
-  open-pull-requests-limit: 10
+  open-pull-requests-limit: 0
